@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Hub - your personal student productivity dashboard">
+  <title>Student Hub | Study smarter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Student Hub home">
+        <span class="brand-mark">S</span><span>student<span class="brand-light">hub</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-item" data-page="tasks"><span class="nav-icon">✓</span>My Tasks <span class="nav-count" id="taskNavCount">0</span></button>
+        <button class="nav-item" data-page="notes"><span class="nav-icon">▤</span>My Notes</button>
+        <button class="nav-item" data-page="timetable"><span class="nav-icon">▦</span>Timetable</button>
+        <button class="nav-item" data-page="focus"><span class="nav-icon">◷</span>Focus Room</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Small steps. Big results.</strong><p>Stay consistent and make every study session count.</p></div>
+        <div class="profile"><div class="avatar">A</div><div><strong>Student</strong><small>Keep growing ✨</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumbPage">Dashboard</b></div>
+        <div class="top-actions"><span class="today-pill" id="todayDate"></span><div class="top-avatar">A</div></div>
+      </header>
+
+      <section class="page active" id="dashboardPage">
+        <div class="welcome-row"><div><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>Good morning, Student <span>✦</span></h1><p class="subtext">A fresh day to learn something new. Let's make it count.</p></div><button class="primary-btn" data-go="tasks">＋ Add a task</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon purple">✓</span></div><strong id="completedStat">0</strong><small>Keep up the great work</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Tasks remaining</span><span class="stat-icon orange">◷</span></div><strong id="remainingStat">0</strong><small>One step at a time</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Study notes</span><span class="stat-icon green">▤</span></div><strong id="notesStat">0</strong><small>Your ideas, all in one place</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Daily progress</span><span class="stat-icon blue">↗</span></div><strong id="progressStat">0%</strong><div class="progress-track"><span id="progressBar"></span></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel tasks-panel"><div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Upcoming tasks</h2></div><button class="text-btn" data-go="tasks">View all →</button></div><div id="dashboardTasks" class="dashboard-task-list"></div></section>
+          <section class="panel quote-panel"><div class="quote-symbol">“</div><p class="eyebrow">A LITTLE MOTIVATION</p><h2 id="quoteText">The secret of getting ahead is getting started.</h2><span id="quoteAuthor">— Mark Twain</span><div class="quote-decoration">✦</div></section>
+          <section class="panel quick-panel"><div class="panel-heading"><div><p class="eyebrow">JUMP RIGHT IN</p><h2>Quick access</h2></div></div><div class="quick-links"><button data-go="notes"><span class="quick-icon lavender">▤</span><span><b>Write a note</b><small>Save an important idea</small></span><i>→</i></button><button data-go="focus"><span class="quick-icon peach">◷</span><span><b>Start focusing</b><small>Give your work full attention</small></span><i>→</i></button><button data-go="timetable"><span class="quick-icon mint">▦</span><span><b>Check timetable</b><small>Plan your study day</small></span><i>→</i></button></div></section>
+        </div>
+      </section>
+
+      <section class="page" id="tasksPage">
+        <div class="page-heading"><div><p class="eyebrow">PLAN • PRIORITISE • COMPLETE</p><h1>My Tasks</h1><p class="subtext">Keep your assignments and daily goals organised.</p></div></div>
+        <section class="panel form-panel"><form id="taskForm" class="task-form"><label class="field grow">Task name<input id="taskInput" type="text" placeholder="e.g. Complete JavaScript assignment" maxlength="90" required></label><label class="field">Due date<input id="taskDate" type="date"></label><label class="field">Priority<select id="taskPriority"><option value="Medium">Medium</option><option value="High">High</option><option value="Low">Low</option></select></label><button class="primary-btn add-btn" type="submit">＋ Add task</button></form></section>
+        <div class="task-toolbar"><div class="filter-tabs"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="pending">Pending</button><button class="filter" data-filter="completed">Completed</button></div><span id="taskSummary" class="muted"></span></div>
+        <section class="panel"><div id="taskList" class="task-list"></div></section>
+      </section>
+
+      <section class="page" id="notesPage">
+        <div class="page-heading"><div><p class="eyebrow">CAPTURE YOUR IDEAS</p><h1>My Notes</h1><p class="subtext">A simple place for reminders, concepts and class notes.</p></div></div>
+        <section class="panel note-editor"><form id="noteForm"><label class="field">Note title<input id="noteTitle" type="text" placeholder="Give your note a title" maxlength="70" required></label><label class="field">Your note<textarea id="noteBody" rows="4" placeholder="Start writing..." maxlength="1500" required></textarea></label><div class="editor-bottom"><small class="muted">Your notes are saved in this browser.</small><button class="primary-btn" type="submit">Save note</button></div></form></section>
+        <div class="section-title"><h2>Saved notes</h2><span id="noteCount" class="muted">0 notes</span></div><div id="notesGrid" class="notes-grid"></div>
+      </section>
+
+      <section class="page" id="timetablePage">
+        <div class="page-heading"><div><p class="eyebrow">MAKE TIME FOR WHAT MATTERS</p><h1>My Timetable</h1><p class="subtext">A sample weekly routine you can customise.</p></div></div>
+        <section class="panel timetable-panel"><div class="table-wrap"><table><thead><tr><th>TIME</th><th>MONDAY</th><th>TUESDAY</th><th>WEDNESDAY</th><th>THURSDAY</th><th>FRIDAY</th></tr></thead><tbody id="timetableBody"></tbody></table></div><p class="table-hint">Tip: Select any subject cell to edit it.</p></section>
+      </section>
+
+      <section class="page" id="focusPage">
+        <div class="page-heading"><div><p class="eyebrow">ONE THING AT A TIME</p><h1>Focus Room</h1><p class="subtext">Put distractions aside and focus on your next goal.</p></div></div>
+        <section class="focus-card"><div class="focus-tag">✦ DEEP WORK SESSION</div><h2 id="focusMode">Time to focus</h2><p class="focus-description">Try 25 minutes of focused study followed by a short break.</p><div class="timer" id="timerDisplay">25:00</div><div class="timer-presets"><button class="preset active" data-minutes="25">25 min</button><button class="preset" data-minutes="15">15 min</button><button class="preset" data-minutes="5">5 min break</button></div><div class="timer-actions"><button class="primary-btn" id="startTimer">▶ Start</button><button class="secondary-btn" id="resetTimer">↻ Reset</button></div><p class="focus-tip">“Focus on being productive instead of busy.”</p></section>
+      </section>
+      <footer class="footer">Made for learning, built for progress. <span>Student Hub © 2026</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
